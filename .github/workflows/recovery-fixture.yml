@@ -1,0 +1,21 @@
+name: Synthetic recovery rehearsal
+on:
+  pull_request:
+    branches: [fixture/recovery-rehearsal-aligned]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+permissions:
+  contents: read
+jobs:
+  fixture:
+    name: synthetic-recovery-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Check the synthetic marker at the proposed head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIXTURE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          marker=$(gh api -X GET "repos/$GITHUB_REPOSITORY/contents/target.txt" -f ref="$FIXTURE_HEAD" --jq .content | base64 --decode)
+          test "$marker" = 'Synthetic target marker: recovery rehearsal.'
