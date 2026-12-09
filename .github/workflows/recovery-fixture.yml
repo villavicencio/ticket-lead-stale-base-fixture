@@ -2,7 +2,7 @@ name: Synthetic recovery rehearsal
 on:
   pull_request:
     branches: [fixture/recovery-rehearsal-aligned]
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
 permissions:
   contents: read
 jobs:
