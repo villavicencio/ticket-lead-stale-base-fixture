@@ -8,7 +8,7 @@ jobs:
   fixture:
     name: synthetic-recovery-check
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 1
     steps:
       - name: Check the synthetic marker at the proposed head
         env:
